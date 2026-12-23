@@ -1,0 +1,14 @@
+{
+  "project": "Port Game Hub",
+  "source_repository": "loudply0-eng/Port-Game-Hub",
+  "source_visibility": "private",
+  "public_builder_role": "release metadata and approved binary distribution only",
+  "source_export_allowed": false,
+  "production_signing_key_export_allowed": false,
+  "release_requires": [
+    "passing_private_ci",
+    "explicit_approval",
+    "verified_sha256",
+    "approved_artifact"
+  ]
+}
