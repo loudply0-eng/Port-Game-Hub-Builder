@@ -1,0 +1,24 @@
+name: Public release policy check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate metadata and source isolation
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          p=json.loads(pathlib.Path('release-policy.json').read_text())
+          assert p['source_visibility']=='private'
+          assert p['source_export_allowed'] is False
+          assert p['production_signing_key_export_allowed'] is False
+          assert 'verified_sha256' in p['release_requires']
+          print('PUBLIC_RELEASE_POLICY_OK')
+          PY
