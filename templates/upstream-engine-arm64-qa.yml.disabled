@@ -1,0 +1,24 @@
+# NOT an active workflow. Copy to .github/workflows only after policy and toolchain review.
+# Deliberately disabled: no source checkout/run or artifact until exact build closure verified.
+name: Upstream-only ScummVM ARM64 QA candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  disabled-until-reviewed:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Verify exact source reference (public upstream only, no private token)
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_REPOSITORY" = loudply0-eng/Port-Game-Hub-Builder
+          test "$GITHUB_ACTOR" = loudply0-eng
+          echo 'HOLD: verify Android SDK37/NDK23.2.8568313/AGP9.3.2 and all native dependency/source distribution closure before building'
+          exit 1
+# No checkout, private credentials, signing, artifact, release or Oracle build.

@@ -2,13 +2,32 @@
   "project": "Port Game Hub",
   "source_repository": "loudply0-eng/Port-Game-Hub",
   "source_visibility": "private",
-  "public_builder_role": "release metadata and approved binary distribution only",
+  "public_builder_role": "protected standard public GitHub-hosted build and approved binary distribution; private repository preservation only",
   "source_export_allowed": false,
   "production_signing_key_export_allowed": false,
+  "private_actions_build_allowed": false,
+  "oracle_build_allowed": false,
+  "public_build_modes": {
+    "upstream_oss_only": {
+      "allowed": true,
+      "private_source_access": false,
+      "production_signing_key_access": false
+    },
+    "private_app_ephemeral": {
+      "allowed": false,
+      "source_repository_read_only": true,
+      "public_plaintext_allowed": false,
+      "encrypted_output_only": true,
+      "production_signing_key_access": false,
+      "authorization": "separate exact owner-approved protected source escrow qualification required"
+    }
+  },
   "release_requires": [
-    "passing_private_ci",
+    "passing_protected_public_ci",
     "explicit_approval",
     "verified_sha256",
-    "approved_artifact"
+    "approved_artifact",
+    "original_signing_identity_verified",
+    "original_ota_channel_verified"
   ]
 }
