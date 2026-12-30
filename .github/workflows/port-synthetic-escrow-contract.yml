@@ -1,0 +1,25 @@
+name: Port synthetic archive contract (no real source)
+on:
+  push:
+    branches: [qa/port-synthetic-escrow-contract-20261230]
+    paths: [.github/workflows/port-synthetic-escrow-contract.yml]
+permissions:
+  contents: read
+jobs:
+  synthetic-only:
+    if: github.repository == 'loudply0-eng/Port-Game-Hub-Builder' && github.ref == 'refs/heads/qa/port-synthetic-escrow-contract-20261230' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact test and run fixtures only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object qa/test_synthetic_archive_contract.py)" = a14cc3285296ac64cef34043cd1dbd31632ff550
+          python3 -B qa/test_synthetic_archive_contract.py -v
+# No actual private source access, transfer, escrow secrets, build, signing,
+# artifact or release, and no Oracle access.
